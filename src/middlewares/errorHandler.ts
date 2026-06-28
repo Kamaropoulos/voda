@@ -1,14 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-
-export class AppError extends Error {
-  statusCode: number;
-
-  constructor(message: string, statusCode = 500) {
-    super(message);
-    this.statusCode = statusCode;
-    Object.setPrototypeOf(this, AppError.prototype);
-  }
-}
+import { AppError } from '../lib/errors.js';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function errorHandler(
@@ -17,11 +8,21 @@ export function errorHandler(
   res: Response,
   _next: NextFunction
 ): void {
-  const statusCode = err instanceof AppError ? err.statusCode : 500;
-  const message = err.message || 'Internal Server Error';
+  if (err instanceof AppError) {
+    res.status(err.statusCode).json({
+      success: false,
+      error: {
+        code: err.code,
+        message: err.message,
+        ...(err.details ? { details: err.details } : {}),
+      },
+    });
+    return;
+  }
 
-  res.status(statusCode).json({
+  console.error(err);
+  res.status(500).json({
     success: false,
-    error: message,
+    error: { code: 'internal', message: 'Internal Server Error' },
   });
 }
