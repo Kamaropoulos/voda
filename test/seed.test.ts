@@ -3,12 +3,12 @@ import { db } from '../src/db/pg/client.js';
 import { tenants, users } from '../src/db/pg/schema.js';
 import { Asset } from '../src/db/mongo/asset.model.js';
 import { connectMongo } from '../src/db/mongo/client.js';
-import { runSeed } from '../src/db/seed.js';
+import { runSeed, resetAndSeed } from '../src/db/seed.js';
 
 beforeAll(async () => {
   await connectMongo();
+  await resetAndSeed();
   await runSeed();
-  await runSeed(); // idempotency
 }, 60000);
 
 describe('seed', () => {

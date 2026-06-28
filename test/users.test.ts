@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
 import { connectMongo } from '../src/db/mongo/client.js';
-import { runSeed } from '../src/db/seed.js';
+import { resetAndSeed } from '../src/db/seed.js';
 import { tokenFor } from './helpers.js';
 
 let admin: string;
@@ -10,7 +10,7 @@ let viewer: string;
 
 beforeAll(async () => {
   await connectMongo();
-  await runSeed();
+  await resetAndSeed();
   admin = await tokenFor('northwind-utilities', 'amelia@northwind.test');
   viewer = await tokenFor('northwind-utilities', 'declan@northwind.test');
 }, 60000);

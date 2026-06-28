@@ -2,12 +2,12 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
 import { connectMongo } from '../src/db/mongo/client.js';
-import { runSeed } from '../src/db/seed.js';
+import { resetAndSeed } from '../src/db/seed.js';
 import { env } from '../src/config/env.js';
 
 beforeAll(async () => {
   await connectMongo();
-  await runSeed();
+  await resetAndSeed();
 }, 60000);
 
 async function mint(): Promise<string> {

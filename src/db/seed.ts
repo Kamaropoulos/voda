@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import bcrypt from 'bcryptjs';
 import { db } from './pg/client.js';
-import { tenants, users } from './pg/schema.js';
+import { tenants, users, tenantInvites } from './pg/schema.js';
 import { Asset } from './mongo/asset.model.js';
 import { connectMongo } from './mongo/client.js';
 import { env } from '../config/env.js';
@@ -57,6 +57,18 @@ export async function runSeed(): Promise<void> {
   );
 
   console.log(`seeded: ${tRows.length} tenants, ${uRows.length} users, ${assets.length} assets`);
+}
+
+/**
+ * Reset both stores to the canonical seed state. Intended for tests, which need
+ * a deterministic baseline that `runSeed` (upsert-only) does not guarantee once
+ * rows have been created. Tenants cascade-delete their users.
+ */
+export async function resetAndSeed(): Promise<void> {
+  await db.delete(tenantInvites);
+  await db.delete(tenants); // cascades to users
+  await Asset.deleteMany({});
+  await runSeed();
 }
 
 // CLI entry
