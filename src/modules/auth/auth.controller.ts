@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { validate } from '../../lib/errors.js';
 import { login } from './auth.service.js';
 
-const LoginSchema = z.object({
+export const LoginSchema = z.object({
   slug: z.string(),
   email: z.string().email(),
   password: z.string(),

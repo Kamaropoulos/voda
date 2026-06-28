@@ -23,6 +23,13 @@ RUN pnpm build
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod
 
+# ---- Tools (migrations + seed; keeps devDeps + source) ----
+FROM base AS tools
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
+    pnpm install --frozen-lockfile
+COPY . .
+
 # ---- Runtime ----
 FROM node:22-alpine AS runtime
 ENV NODE_ENV=production

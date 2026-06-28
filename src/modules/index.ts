@@ -5,6 +5,7 @@ import assetsRoutes from './assets/assets.routes.js';
 import { invitesRouter, tenantsRouter } from './tenants/tenants.routes.js';
 import usersRoutes from './users/users.routes.js';
 import reportsRoutes from './reports/reports.routes.js';
+import docsRoutes from './docs/docs.routes.js';
 import { setOnAssetWrite } from './assets/assets.service.js';
 import { reportCache } from './reports/reports.cache.js';
 
@@ -20,5 +21,6 @@ router.use('/invites', invitesRouter);
 router.use('/tenants', tenantsRouter);
 router.use('/users', usersRoutes);
 router.use('/reports', reportsRoutes);
+router.use('/', docsRoutes); // /docs (Swagger UI) + /openapi.json
 
 export default router;

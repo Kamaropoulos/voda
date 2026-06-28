@@ -4,7 +4,7 @@ import { validate, Unauthorized } from '../../lib/errors.js';
 import { env } from '../../config/env.js';
 import { mintInvite, onboardTenant } from './tenants.service.js';
 
-const OnboardBody = z.object({
+export const OnboardBody = z.object({
   invite_token: z.string(),
   tenant: z.object({ name: z.string(), slug: z.string().regex(/^[a-z0-9-]+$/) }),
   admin_user: z.object({

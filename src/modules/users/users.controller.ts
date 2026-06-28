@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { validate } from '../../lib/errors.js';
 import { usersService } from './users.service.js';
 
-const CreateBody = z.object({
+export const CreateBody = z.object({
   name: z.string(),
   email: z.string().email(),
   role: z.enum(['admin', 'editor', 'viewer']),

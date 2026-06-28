@@ -1,5 +1,6 @@
 import app from './app.js';
 import { env } from './config/env.js';
+import { logger } from './lib/logger.js';
 import { connectMongo, mongoose } from './db/mongo/client.js';
 import { pool } from './db/pg/client.js';
 import { redis } from './db/redis/client.js';
@@ -7,11 +8,11 @@ import { redis } from './db/redis/client.js';
 await connectMongo();
 
 const server = app.listen(env.port, () => {
-  console.log(`Server running on http://localhost:${env.port} [${env.nodeEnv}]`);
+  logger.info({ port: env.port, env: env.nodeEnv }, 'server listening');
 });
 
 async function shutdown(signal: string): Promise<void> {
-  console.log(`${signal} received, shutting down`);
+  logger.info({ signal }, 'shutting down');
   server.close();
   await Promise.allSettled([pool.end(), mongoose.disconnect(), redis.quit()]);
   process.exit(0);

@@ -7,6 +7,7 @@ import { tenants, users, tenantInvites } from './pg/schema.js';
 import { Asset } from './mongo/asset.model.js';
 import { connectMongo } from './mongo/client.js';
 import { env } from '../config/env.js';
+import { logger } from '../lib/logger.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const seedsDir = resolve(here, '../../seeds');
@@ -56,7 +57,10 @@ export async function runSeed(): Promise<void> {
     }))
   );
 
-  console.log(`seeded: ${tRows.length} tenants, ${uRows.length} users, ${assets.length} assets`);
+  logger.info(
+    { tenants: tRows.length, users: uRows.length, assets: assets.length },
+    'seed complete'
+  );
 }
 
 /**

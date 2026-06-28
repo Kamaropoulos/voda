@@ -18,4 +18,5 @@ export const env = {
   jwtExpiresIn: Number(process.env.JWT_EXPIRES_IN) || 3600,
   platformAdminToken: required('PLATFORM_ADMIN_TOKEN'),
   devSeedPassword: process.env.DEV_SEED_PASSWORD || 'password',
+  logLevel: process.env.LOG_LEVEL || (process.env.NODE_ENV === 'test' ? 'silent' : 'info'),
 };

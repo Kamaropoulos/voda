@@ -3,14 +3,14 @@ import { z } from 'zod';
 import { validate } from '../../lib/errors.js';
 import { assetsService } from './assets.service.js';
 
-const ListQuery = z.object({
+export const ListQuery = z.object({
   type: z.string().optional(),
   status: z.string().optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
-const CreateBody = z
+export const CreateBody = z
   .object({
     name: z.string(),
     type: z.string(),
@@ -21,7 +21,7 @@ const CreateBody = z
   })
   .passthrough();
 
-const PatchBody = CreateBody.partial();
+export const PatchBody = CreateBody.partial();
 
 export const assetsController = {
   async list(req: Request, res: Response, next: NextFunction): Promise<void> {

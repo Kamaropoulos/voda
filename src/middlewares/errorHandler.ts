@@ -1,10 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
 import { AppError } from '../lib/errors.js';
+import { logger } from '../lib/logger.js';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function errorHandler(
   err: Error,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
@@ -20,7 +21,7 @@ export function errorHandler(
     return;
   }
 
-  console.error(err);
+  (req.log ?? logger).error({ err }, 'unhandled error');
   res.status(500).json({
     success: false,
     error: { code: 'internal', message: 'Internal Server Error' },
