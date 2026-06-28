@@ -39,7 +39,7 @@ export const assetRepo = {
     return Asset.findOneAndUpdate(
       { _id: id, tenant_id: tenantId },
       { $set: safe },
-      { new: true }
+      { returnDocument: 'after' }
     ).lean();
   },
 

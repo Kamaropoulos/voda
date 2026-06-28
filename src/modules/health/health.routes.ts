@@ -3,6 +3,7 @@ import { healthController } from './health.controller.js';
 
 const router: Router = Router();
 
-router.get('/', healthController.check);
+router.get('/', healthController.live);
+router.get('/ready', healthController.ready);
 
 export default router;
